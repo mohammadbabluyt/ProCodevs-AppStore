@@ -44,15 +44,17 @@
 <script>
     let allApps = [];
 
-    // এখানে apps.json ফাইলের সাথে লিংক করা হয়েছে
-    fetch('apps.json')
-        .then(res => res.json())
+    fetch('./apps.json')
+        .then(res => {
+            if (!res.ok) throw new Error("apps.json ফাইলটি খুঁজে পাওয়া যাচ্ছে না (Error " + res.status + ")");
+            return res.json();
+        })
         .then(data => {
             allApps = data;
             displayApps(allApps);
         })
         .catch(err => {
-            document.getElementById('appList').innerHTML = "অ্যাপ লোড করতে সমস্যা হয়েছে। apps.json ফাইলটি চেক করুন।";
+            document.getElementById('appList').innerHTML = `<p style="color:red; font-weight:bold;">সমস্যা: ${err.message}</p>`;
         });
 
     function displayApps(apps) {
@@ -61,7 +63,7 @@
             <div class="app-card">
                 <div>
                     <div class="app-header">
-                        <img src="${app.icon}" alt="${app.name}" class="app-icon">
+                        <img src="${app.icon}" alt="${app.name}" class="app-icon" onerror="this.src='https://flaticon.com'">
                         <div>
                             <h3 class="app-title">${app.name}</h3>
                             <div class="app-meta">${app.category} • ${app.version} • ${app.size}</div>
@@ -83,6 +85,7 @@
         displayApps(filtered);
     }
 </script>
+
 
 </body>
 </html>
