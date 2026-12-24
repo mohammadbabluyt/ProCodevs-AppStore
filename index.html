@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProCodevs AppStore</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f9; margin: 0; padding: 0; color: #333; }
+        header { background: #1a73e8; color: white; padding: 20px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        header h1 { margin: 0; font-size: 24px; }
+        header p { margin: 5px 0 0; font-size: 14px; opacity: 0.9; }
+        .container { max-width: 900px; margin: 20px auto; padding: 0 15px; }
+        .search-box { width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; margin-bottom: 20px; box-sizing: border-box; }
+        .app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 15px; }
+        .app-card { background: white; border-radius: 12px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; }
+        .app-header { display: flex; align-items: center; gap: 12px; }
+        .app-icon { width: 60px; height: 60px; border-radius: 14px; object-fit: cover; background: #eee; }
+        .app-title { margin: 0; font-size: 18px; color: #111; }
+        .app-meta { font-size: 12px; color: #666; margin-top: 4px; }
+        .app-desc { font-size: 14px; color: #555; margin: 12px 0; line-height: 1.4; }
+        .btn-group { display: flex; gap: 8px; }
+        .btn { flex: 1; text-align: center; padding: 10px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: bold; }
+        .btn-github { background: #1a73e8; color: white; }
+        .btn-apkpure { background: #24cd77; color: white; }
+        footer { text-align: center; padding: 20px; font-size: 13px; color: #777; margin-top: 30px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📱 ProCodevs AppStore</h1>
+    <p>Official & Safe Android Apps by ProCodevs</p>
+</header>
+
+<div class="container">
+    <input type="text" id="searchInput" class="search-box" placeholder="অ্যাপ খুঁজুন (যেমন: NidhiPay)..." onkeyup="filterApps()">
+    <div id="appList" class="app-grid">লোড হচ্ছে...</div>
+</div>
+
+<footer>
+    &copy; 2026 ProCodevs. All Rights Reserved.
+</footer>
+
+<script>
+    let allApps = [];
+
+    fetch('apps.json')
+        .then(res => res.json())
+        .then(data => {
+            allApps = data;
+            displayApps(allApps);
+        })
+        .catch(() => {
+            document.getElementById('appList').innerHTML = "অ্যাপ লোড করতে সমস্যা হয়েছে।";
+        });
+
+    function displayApps(apps) {
+        const container = document.getElementById('appList');
+        container.innerHTML = apps.map(app => `
+            <div class="app-card">
+                <div>
+                    <div class="app-header">
+                        <img src="${app.icon}" alt="${app.name}" class="app-icon">
+                        <div>
+                            <h3 class="app-title">${app.name}</h3>
+                            <div class="app-meta">${app.category} • ${app.version} • ${app.size}</div>
+                        </div>
+                    </div>
+                    <p class="app-desc">${app.description}</p>
+                </div>
+                <div class="btn-group">
+                    <a href="${app.github_link}" class="btn btn-github">Download APK</a>
+                    ${app.apkpure_link ? `<a href="${app.apkpure_link}" target="_blank" class="btn btn-apkpure">APKPure</a>` : ''}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function filterApps() {
+        const query = document.getElementById('searchInput').value.toLowerCase();
+        const filtered = allApps.filter(app => app.name.toLowerCase().includes(query) || app.category.toLowerCase().includes(query));
+        displayApps(filtered);
+    }
+</script>
+
+</body>
+</html>
