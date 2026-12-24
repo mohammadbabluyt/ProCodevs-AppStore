@@ -24,7 +24,7 @@
     "category": "Tools",
     "version": "v1.0",
     "size": "5.4 MB",
-    "icon": "icons/calcugo.png",
+    "icon": "icons/calcugo_lite_icon.png",
     "description": "অটো-রেজাল্ট এবং ক্যালকুলেশন হিস্ট্রি সুবিধাসহ একটি হালকা ও দ্রুতগতির অফলাইন ক্যালকুলেটর অ্যাপ।",
     "github_link": "আপনার_CalcuGo_GitHub_APK_ডাউনলোড_লিংক",
     "apkpure_link": "https://apkpure.com/calcugo-lite-calculator/com.procodevs.calcugolite"
@@ -34,7 +34,7 @@
     "category": "Health & Fitness",
     "version": "v1.0",
     "size": "5.6 MB",
-    "icon": "icons/checkfit.png",
+    "icon": "icons/checkfit_bmi_icon.png",
     "description": "বয়স, উচ্চতা ও ওজন অনুযায়ী মুহূর্তেই সঠিক BMI এবং শরীরের ফিটনেস অবস্থা জানার সহজ অ্যাপ।",
     "github_link": "আপনার_CheckFit_GitHub_APK_ডাউনলোড_লিংক",
     "apkpure_link": "https://apkpure.com/checkfit-bmi-weight-tracker/com.procodevs.checkfitbmi"
