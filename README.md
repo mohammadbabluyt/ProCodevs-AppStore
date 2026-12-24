@@ -8,7 +8,7 @@ Welcome to the official **ProCodevs AppStore** repository! This is a centralized
 
 | App Name | Category | Latest Version | Direct Download | Store Link |
 | :--- | :--- | :---: | :---: | :---: |
-| **NidhiPay** | Finance & Utility | `v1.0.0` | [Download APK](লিঙ্ক_বসান) | [APKPure](লিঙ্ক_বসান) |
+| **NidhiPay** | Finance & Utility | `v1.0.0` | [Download APK](https://github.com/mohammadbabluyt/-ProCodevs-AppStore/releases/download/nidhipay-v1.0.0/NidhiPay-v1.0.0.apk) | [APKPure](লিঙ্ক_বসান) |
 | **Amader Hathazari** | Local & Social | `v1.0.0` | [Download APK](লিঙ্ক_বসান) | [APKPure](লিঙ্ক_বসান) |
 
 *(নতুন অ্যাপ রিলিজ হলে এখানে যুক্ত করা হবে)*
