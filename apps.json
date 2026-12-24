@@ -19,14 +19,35 @@
     "github_link": "আপনার_Hathazari_APK_ডাউনলোড_লিংক",
     "apkpure_link": "https://apkpure.com/qzly-quiz-trivia/com.procodevs.qzly"
   },
+    {
+    "name": "CalcuGo Lite - Calculator",
+    "category": "Tools",
+    "version": "v1.0",
+    "size": "5.4 MB",
+    "icon": "icons/calcugo.png",
+    "description": "অটো-রেজাল্ট এবং ক্যালকুলেশন হিস্ট্রি সুবিধাসহ একটি হালকা ও দ্রুতগতির অফলাইন ক্যালকুলেটর অ্যাপ।",
+    "github_link": "আপনার_CalcuGo_GitHub_APK_ডাউনলোড_লিংক",
+    "apkpure_link": "https://apkpure.com"
+  },
   {
-    "name": "আমাদের হাটহাজারী (Amader Hathazari)",
-    "category": "Local & Social",
-    "version": "v1.0.0",
-    "size": "15 MB",
-    "icon": "icons/hathazari.png",
-    "description": "হাটহাজারীর সকল তথ্য ও সেবার অ্যাপ।",
-    "github_link": "আপনার_Hathazari_APK_ডাউনলোড_লিংক",
-    "apkpure_link": ""
+    "name": "CheckFit BMI - Weight Tracker",
+    "category": "Health & Fitness",
+    "version": "v1.0",
+    "size": "5.6 MB",
+    "icon": "icons/checkfit.png",
+    "description": "বয়স, উচ্চতা ও ওজন অনুযায়ী মুহূর্তেই সঠিক BMI এবং শরীরের ফিটনেস অবস্থা জানার সহজ অ্যাপ।",
+    "github_link": "আপনার_CheckFit_GitHub_APK_ডাউনলোড_লিংক",
+    "apkpure_link": "https://apkpure.com"
+  },
+  {
+    "name": "Pure Tasbeeh - Digital Counter",
+    "category": "Lifestyle",
+    "version": "v1.0",
+    "size": "5.0 MB",
+    "icon": "icons/tasbeeh.png",
+    "description": "দৈনন্দিন জিকির ও তাসবিহ গণনার জন্য একটি সহজ, সুন্দর এবং বিজ্ঞাপনমুক্ত ডিজিটাল কাউন্টার অ্যাপ।",
+    "github_link": "আপনার_Tasbeeh_GitHub_APK_ডাউনলোড_লিংক",
+    "apkpure_link": "https://apkpure.net/developer?id=40957916"
   }
+
 ]
