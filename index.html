@@ -44,14 +44,15 @@
 <script>
     let allApps = [];
 
+    // এখানে apps.json ফাইলের সাথে লিংক করা হয়েছে
     fetch('apps.json')
         .then(res => res.json())
         .then(data => {
             allApps = data;
             displayApps(allApps);
         })
-        .catch(() => {
-            document.getElementById('appList').innerHTML = "অ্যাপ লোড করতে সমস্যা হয়েছে।";
+        .catch(err => {
+            document.getElementById('appList').innerHTML = "অ্যাপ লোড করতে সমস্যা হয়েছে। apps.json ফাইলটি চেক করুন।";
         });
 
     function displayApps(apps) {
