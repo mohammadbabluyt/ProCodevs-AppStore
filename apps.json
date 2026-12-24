@@ -1,0 +1,24 @@
+[
+  {
+    "id": "nidhipay",
+    "name": "NidhiPay",
+    "version": "1.0.0",
+    "size": "12 MB",
+    "category": "Finance",
+    "icon_url": "লোগোর_ডাইরেক্ট_লিংক",
+    "github_apk_url": "https://github.com",
+    "apkpure_url": "https://apkpure.com...",
+    "description": "অ্যাপ সম্পর্কে সংক্ষিপ্ত বিবরণ"
+  },
+  {
+    "id": "amader-hathazari",
+    "name": "আমাদের হাটহাজারী (Amader Hathazari)",
+    "version": "1.0.0",
+    "size": "15 MB",
+    "category": "Local & Social",
+    "icon_url": "লোগোর_ডাইরেক্ট_লিংক",
+    "github_apk_url": "https://github.com",
+    "apkpure_url": "https://apkpure.com...",
+    "description": "হাটহাজারীর সকল তথ্য ও সেবার অ্যাপ"
+  }
+]
