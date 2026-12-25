@@ -313,7 +313,7 @@
 
 <footer>
     <img src="icons/procodevs_logo.png" alt="ProCodevs" onerror="this.style.display='none'">
-    <span>&copy; 2026 <strong>ProCodevs</strong> • Official Android App Store</span>
+    <span>&copy; 2026 - <span id="currentYear">2026</span> <strong>ProCodevs</strong> • Official Android App Store</span>
 </footer>
 
 <script>
@@ -321,6 +321,9 @@
     let currentCategory = 'All';
     let currentSlide = 0;
     let slideInterval;
+
+    // ডাইনামিক সাল সেট করা (২০২৬ থেকে বর্তমান বছর পর্যন্ত অটো আপডেট হবে)
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
 
     fetch('./apps.json')
         .then(res => res.json())
