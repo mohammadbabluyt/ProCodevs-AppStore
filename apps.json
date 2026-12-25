@@ -1,11 +1,13 @@
 [
   {
-    "name": "NidhiPay",
+    "name": "NidhiPay - BD",
     "category": "Finance",
     "version": "v1.0.0",
-    "size": "12 MB",
+    "size": "7.8 MB",
+    "featured": true,
+    "banner_color": "linear-gradient(135deg, #1a73e8, #0d47a1)",
     "icon": "icons/nidhipay_icon.png",
-    "description": "সহজ ও নিরাপদ ডিজিটাল লেনদেনের অ্যাপ।",
+    "description": "গ্রুপ সঞ্চয়, মাসিক জমা এবং ডিজিটাল লেজার হিসাব রিয়েল-টাইমে সংরক্ষণের সহজ ও নিরাপদ অ্যাপ।",
     "github_link": "https://github.com/mohammadbabluyt/ProCodevs-AppStore/releases/download/nidhipay-v1.0.0/NidhiPay-v1.0.0.apk",
     "apkpure_link": "https://apkpure.com/nidhipay-bd/com.procodevs.nidhipay"
   },
@@ -14,16 +16,20 @@
     "category": "Education",
     "version": "v1.0.0",
     "size": "10.2 MB",
+    "featured": true,
+    "banner_color": "linear-gradient(135deg, #6a11cb, #2575fc)",
     "icon": "icons/qzly_icon.png",
     "description": "বিজ্ঞান, ইতিহাস, ইসলামিক জ্ঞান ও সাধারণ জ্ঞানসহ ১২টি ক্যাটাগরিতে মজার কুইজ খেলে নিজের মেধা যাচাই করার অ্যাপ।",
     "github_link": "https://github.com/mohammadbabluyt/ProCodevs-AppStore/releases/download/qzly-v1.0.0/Qzly-v1.0.0.apk",
     "apkpure_link": "https://apkpure.com/qzly-quiz-trivia/com.procodevs.qzly"
   },
-    {
+  {
     "name": "CalcuGo Lite - Calculator",
     "category": "Tools",
-    "version": "v1.0",
+    "version": "v1.0.0",
     "size": "5.4 MB",
+    "featured": true,
+    "banner_color": "linear-gradient(135deg, #ff512f, #dd2476)",
     "icon": "icons/calcugo_lite_icon.png",
     "description": "অটো-রেজাল্ট এবং ক্যালকুলেশন হিস্ট্রি সুবিধাসহ একটি হালকা ও দ্রুতগতির অফলাইন ক্যালকুলেটর অ্যাপ।",
     "github_link": "https://github.com/mohammadbabluyt/ProCodevs-AppStore/releases/download/calcugolite-v1.0.0/CalcuGo-Lite-v1.0.0.apk",
@@ -32,8 +38,10 @@
   {
     "name": "CheckFit BMI - Weight Tracker",
     "category": "Health & Fitness",
-    "version": "v1.0",
+    "version": "v1.0.0",
     "size": "5.6 MB",
+    "featured": false,
+    "banner_color": "linear-gradient(135deg, #f7971e, #ffd200)",
     "icon": "icons/checkfit_bmi_icon.png",
     "description": "বয়স, উচ্চতা ও ওজন অনুযায়ী মুহূর্তেই সঠিক BMI এবং শরীরের ফিটনেস অবস্থা জানার সহজ অ্যাপ।",
     "github_link": "https://github.com/mohammadbabluyt/ProCodevs-AppStore/releases/download/checkfitbmi-v1.0.0/CheckFit-BMI-v1.0.0.apk",
@@ -42,12 +50,13 @@
   {
     "name": "Pure Tasbeeh - Digital Counter",
     "category": "Lifestyle",
-    "version": "v1.0",
-    "size": "5.0 MB",
+    "version": "v1.0.0",
+    "size": "5.3 MB",
+    "featured": false,
+    "banner_color": "linear-gradient(135deg, #00b09b, #96c93d)",
     "icon": "icons/pure_tasbeeh.png",
     "description": "দৈনন্দিন জিকির ও তাসবিহ গণনার জন্য একটি সহজ, সুন্দর এবং বিজ্ঞাপনমুক্ত ডিজিটাল কাউন্টার অ্যাপ।",
     "github_link": "আপনার_Tasbeeh_GitHub_APK_ডাউনলোড_লিংক",
     "apkpure_link": "https://apkpure.com/pure-tasbeeh-digital-counter/com.procodevs.puretasbeeh"
   }
-
 ]
