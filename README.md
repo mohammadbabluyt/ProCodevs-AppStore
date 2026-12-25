@@ -2,7 +2,7 @@
 
 Official APK release hub and storefront for Android apps developed by **ProCodevs**.
 
-🌐 **Visit Live Web Store:** [ProCodevs AppStore](https://github.io)
+🌐 **Visit Live Web Store:** [ProCodevs AppStore](https://mohammadbabluyt.github.io/ProCodevs-AppStore/)
 
 ---
 
