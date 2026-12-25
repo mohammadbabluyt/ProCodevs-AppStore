@@ -5,87 +5,356 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ProCodevs AppStore</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f9; margin: 0; padding: 0; color: #333; }
-        header { background: #1a73e8; color: white; padding: 20px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        header h1 { margin: 0; font-size: 24px; }
-        header p { margin: 5px 0 0; font-size: 14px; opacity: 0.9; }
-        .container { max-width: 900px; margin: 20px auto; padding: 0 15px; }
-        .search-box { width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; margin-bottom: 20px; box-sizing: border-box; }
-        .app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 15px; }
-        .app-card { background: white; border-radius: 12px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; }
-        .app-header { display: flex; align-items: center; gap: 12px; }
-        .app-icon { width: 60px; height: 60px; border-radius: 14px; object-fit: cover; background: #eee; }
-        .app-title { margin: 0; font-size: 18px; color: #111; }
-        .app-meta { font-size: 12px; color: #666; margin-top: 4px; }
-        .app-desc { font-size: 14px; color: #555; margin: 12px 0; line-height: 1.4; }
-        .btn-group { display: flex; gap: 8px; }
-        .btn { flex: 1; text-align: center; padding: 10px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: bold; }
-        .btn-github { background: #1a73e8; color: white; }
-        .btn-apkpure { background: #24cd77; color: white; }
-        footer { text-align: center; padding: 20px; font-size: 13px; color: #777; margin-top: 30px; }
+        :root {
+            --primary: #01875f; /* Play Store Green */
+            --primary-dark: #006b4b;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-main: #202124;
+            --text-sub: #5f6368;
+            --border: #e8eaed;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body { background: var(--bg); color: var(--text-main); padding-bottom: 40px; }
+
+        /* Navbar */
+        .navbar {
+            background: var(--card-bg);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+        .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; color: var(--primary); }
+        .brand span { background: var(--primary); color: white; padding: 4px 10px; border-radius: 8px; font-size: 16px; }
+        .search-wrapper { flex: 1; max-width: 450px; min-width: 240px; }
+        .search-box {
+            width: 100%;
+            padding: 10px 16px;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            background: #f1f3f4;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+        .search-box:focus { background: white; border-color: var(--primary); box-shadow: 0 1px 4px rgba(1,135,95,0.2); }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px 16px; }
+
+        /* Featured Slider */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+        }
+        .slides { display: flex; transition: transform 0.5s ease-in-out; }
+        .slide {
+            min-width: 100%;
+            padding: 28px 24px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .slide-info { flex: 1; min-width: 220px; }
+        .slide-badge { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; display: inline-block; margin-bottom: 8px; }
+        .slide-title { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+        .slide-desc { font-size: 14px; opacity: 0.92; margin-bottom: 16px; line-height: 1.4; max-width: 550px; }
+        .slide-btn {
+            background: white;
+            color: #111;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            display: inline-block;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .slide-icon { width: 85px; height: 85px; border-radius: 20px; background: white; padding: 4px; object-fit: cover; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .slider-dots { position: absolute; bottom: 12px; right: 20px; display: flex; gap: 6px; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; }
+        .dot.active { background: white; width: 20px; border-radius: 4px; }
+
+        /* Category Pills */
+        .category-bar {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            scrollbar-width: none;
+        }
+        .category-bar::-webkit-scrollbar { display: none; }
+        .cat-pill {
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text-sub);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+        .cat-pill:hover { background: #f1f3f4; }
+        .cat-pill.active { background: #e6f4ea; color: var(--primary); border-color: var(--primary); }
+
+        /* Section Title */
+        .section-title { font-size: 19px; font-weight: 700; margin: 24px 0 14px; color: var(--text-main); display: flex; align-items: center; justify-content: space-between; }
+
+        /* App Grid & Cards */
+        .app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+        .app-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 16px;
+            border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .app-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+        .app-top { display: flex; align-items: center; gap: 14px; }
+        .app-icon { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; border: 1px solid #f0f0f0; background: #fafafa; }
+        .app-info { flex: 1; }
+        .app-name { font-size: 16px; font-weight: 700; color: var(--text-main); margin-bottom: 3px; }
+        .app-cat { font-size: 12px; color: var(--primary); font-weight: 600; margin-bottom: 3px; }
+        .app-meta { font-size: 12px; color: var(--text-sub); }
+        .app-desc { font-size: 13px; color: var(--text-sub); margin: 12px 0 14px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .card-actions { display: flex; gap: 8px; }
+        .btn { flex: 1; text-align: center; padding: 9px 12px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600; transition: 0.2s; }
+        .btn-install { background: var(--primary); color: white; }
+        .btn-install:hover { background: var(--primary-dark); }
+        .btn-store { background: #e8f5e9; color: var(--primary); border: 1px solid #c8e6c9; }
+        .btn-store:hover { background: #c8e6c9; }
+
+        /* Modal for App Details */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
+        .modal-content { background: white; border-radius: 16px; max-width: 480px; width: 100%; padding: 24px; position: relative; animation: fadeIn 0.2s; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        .close-btn { position: absolute; top: 16px; right: 18px; font-size: 22px; cursor: pointer; color: var(--text-sub); }
+
+        footer { text-align: center; margin-top: 40px; font-size: 13px; color: var(--text-sub); }
     </style>
 </head>
 <body>
 
-<header>
-    <h1>📱 ProCodevs AppStore</h1>
-    <p>Official & Safe Android Apps by ProCodevs</p>
-</header>
+<nav class="navbar">
+    <div class="brand"><span>▶</span> ProCodevs AppStore</div>
+    <div class="search-wrapper">
+        <input type="text" id="searchInput" class="search-box" placeholder="Search apps & games..." onkeyup="handleSearch()">
+    </div>
+</nav>
 
 <div class="container">
-    <input type="text" id="searchInput" class="search-box" placeholder="অ্যাপ খুঁজুন (যেমন: NidhiPay)..." onkeyup="filterApps()">
-    <div id="appList" class="app-grid">লোড হচ্ছে...</div>
+    <!-- Featured Slider -->
+    <div class="slider-container" id="sliderContainer" style="display:none;">
+        <div class="slides" id="slidesWrapper"></div>
+        <div class="slider-dots" id="sliderDots"></div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="category-bar" id="categoryBar"></div>
+
+    <!-- Apps Display Area -->
+    <div id="appsContainer">লোড হচ্ছে...</div>
+</div>
+
+<!-- App Details Modal -->
+<div class="modal" id="appModal" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <span class="close-btn" onclick="document.getElementById('appModal').style.display='none'">&times;</span>
+        <div id="modalBody"></div>
+    </div>
 </div>
 
 <footer>
-    &copy; 2026 ProCodevs. All Rights Reserved.
+    &copy; 2026 <strong>ProCodevs</strong> • Official Android App Store
 </footer>
 
 <script>
     let allApps = [];
+    let currentCategory = 'All';
+    let currentSlide = 0;
+    let slideInterval;
 
     fetch('./apps.json')
-        .then(res => {
-            if (!res.ok) throw new Error("apps.json ফাইলটি খুঁজে পাওয়া যাচ্ছে না (Error " + res.status + ")");
-            return res.json();
-        })
+        .then(res => res.json())
         .then(data => {
             allApps = data;
-            displayApps(allApps);
+            initSlider();
+            initCategories();
+            renderApps();
         })
-        .catch(err => {
-            document.getElementById('appList').innerHTML = `<p style="color:red; font-weight:bold;">সমস্যা: ${err.message}</p>`;
+        .catch(() => {
+            document.getElementById('appsContainer').innerHTML = "<p style='color:red;'>অ্যাপ লোড করতে সমস্যা হয়েছে।</p>";
         });
 
-    function displayApps(apps) {
-        const container = document.getElementById('appList');
-        container.innerHTML = apps.map(app => `
-            <div class="app-card">
+    // 1. Featured Slider Setup
+    function initSlider() {
+        const featuredApps = allApps.filter(app => app.featured);
+        if (featuredApps.length === 0) return;
+
+        document.getElementById('sliderContainer').style.display = 'block';
+        const slidesWrapper = document.getElementById('slidesWrapper');
+        const dotsWrapper = document.getElementById('sliderDots');
+
+        slidesWrapper.innerHTML = featuredApps.map(app => `
+            <div class="slide" style="background: ${app.banner_color || 'linear-gradient(135deg, #01875f, #004d40)'}">
+                <div class="slide-info">
+                    <span class="slide-badge">★ FEATURED APP</span>
+                    <div class="slide-title">${app.name}</div>
+                    <div class="slide-desc">${app.description}</div>
+                    <a href="${app.github_link}" class="slide-btn">Install APK (${app.size})</a>
+                </div>
+                <img src="${app.icon}" class="slide-icon" onerror="this.src='https://flaticon.com'">
+            </div>
+        `).join('');
+
+        dotsWrapper.innerHTML = featuredApps.map((_, i) => `
+            <div class="dot ${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})"></div>
+        `).join('');
+
+        slideInterval = setInterval(() => {
+            currentSlide = (currentSlide + 1) % featuredApps.length;
+            updateSlider();
+        }, 4000);
+    }
+
+    function goToSlide(index) {
+        currentSlide = index;
+        updateSlider();
+        clearInterval(slideInterval);
+    }
+
+    function updateSlider() {
+        document.getElementById('slidesWrapper').style.transform = `translateX(-${currentSlide * 100}%)`;
+        document.querySelectorAll('.dot').forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentSlide);
+        });
+    }
+
+    // 2. Category Pills Setup
+    function initCategories() {
+        const categories = ['All', ...new Set(allApps.map(app => app.category))];
+        const bar = document.getElementById('categoryBar');
+        bar.innerHTML = categories.map(cat => `
+            <button class="cat-pill ${cat === 'All' ? 'active' : ''}" onclick="selectCategory('${cat}', this)">${cat}</button>
+        `).join('');
+    }
+
+    function selectCategory(cat, btn) {
+        currentCategory = cat;
+        document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        renderApps();
+    }
+
+    // 3. Render Apps (Grouped by Category or Filtered)
+    function renderApps() {
+        const query = document.getElementById('searchInput').value.toLowerCase();
+        const container = document.getElementById('appsContainer');
+
+        let filtered = allApps.filter(app => 
+            app.name.toLowerCase().includes(query) || 
+            app.category.toLowerCase().includes(query) ||
+            app.description.toLowerCase().includes(query)
+        );
+
+        if (currentCategory !== 'All') {
+            filtered = filtered.filter(app => app.category === currentCategory);
+            container.innerHTML = `
+                <div class="section-title">${currentCategory} Apps (${filtered.length})</div>
+                <div class="app-grid">${filtered.map(app => createCard(app)).join('')}</div>
+            `;
+            return;
+        }
+
+        // If 'All' is selected and no search query, group by category like Play Store
+        if (query === '') {
+            const categories = [...new Set(filtered.map(app => app.category))];
+            container.innerHTML = categories.map(cat => {
+                const catApps = filtered.filter(a => a.category === cat);
+                return `
+                    <div class="section-title">${cat}</div>
+                    <div class="app-grid">${catApps.map(app => createCard(app)).join('')}</div>
+                `;
+            }).join('');
+        } else {
+            container.innerHTML = `
+                <div class="section-title">Search Results (${filtered.length})</div>
+                <div class="app-grid">${filtered.map(app => createCard(app)).join('')}</div>
+            `;
+        }
+    }
+
+    function createCard(app) {
+        const appIndex = allApps.indexOf(app);
+        return `
+            <div class="app-card" onclick="openModal(${appIndex})">
                 <div>
-                    <div class="app-header">
-                        <img src="${app.icon}" alt="${app.name}" class="app-icon" onerror="this.src='https://flaticon.com'">
-                        <div>
-                            <h3 class="app-title">${app.name}</h3>
-                            <div class="app-meta">${app.category} • ${app.version} • ${app.size}</div>
+                    <div class="app-top">
+                        <img src="${app.icon}" class="app-icon" onerror="this.src='https://flaticon.com'">
+                        <div class="app-info">
+                            <div class="app-name">${app.name}</div>
+                            <div class="app-cat">${app.category}</div>
+                            <div class="app-meta">${app.version} • ${app.size}</div>
                         </div>
                     </div>
                     <p class="app-desc">${app.description}</p>
                 </div>
-                <div class="btn-group">
-                    <a href="${app.github_link}" class="btn btn-github">Download APK</a>
-                    ${app.apkpure_link ? `<a href="${app.apkpure_link}" target="_blank" class="btn btn-apkpure">APKPure</a>` : ''}
+                <div class="card-actions" onclick="event.stopPropagation()">
+                    <a href="${app.github_link}" class="btn btn-install">Download APK</a>
+                    ${app.apkpure_link ? `<a href="${app.apkpure_link}" target="_blank" class="btn btn-store">APKPure</a>` : ''}
                 </div>
             </div>
-        `).join('');
+        `;
     }
 
-    function filterApps() {
-        const query = document.getElementById('searchInput').value.toLowerCase();
-        const filtered = allApps.filter(app => app.name.toLowerCase().includes(query) || app.category.toLowerCase().includes(query));
-        displayApps(filtered);
+    function handleSearch() { renderApps(); }
+
+    // 4. App Details Modal
+    function openModal(index) {
+        const app = allApps[index];
+        document.getElementById('modalBody').innerHTML = `
+            <div style="display:flex; align-items:center; gap:16px; margin-bottom:16px;">
+                <img src="${app.icon}" style="width:76px; height:76px; border-radius:18px; object-fit:cover;" onerror="this.src='https://flaticon.com'">
+                <div>
+                    <h2 style="font-size:20px; margin-bottom:4px;">${app.name}</h2>
+                    <div style="color:#01875f; font-weight:600; font-size:13px;">ProCodevs • ${app.category}</div>
+                    <div style="color:#5f6368; font-size:13px; margin-top:4px;">Version: ${app.version} | Size: ${app.size}</div>
+                </div>
+            </div>
+            <p style="font-size:14px; line-height:1.6; color:#3c4043; margin-bottom:20px;">${app.description}</p>
+            <div style="display:flex; gap:10px;">
+                <a href="${app.github_link}" class="btn btn-install" style="padding:12px;">Direct Download APK</a>
+                ${app.apkpure_link ? `<a href="${app.apkpure_link}" target="_blank" class="btn btn-store" style="padding:12px;">Get on APKPure</a>` : ''}
+            </div>
+        `;
+        document.getElementById('appModal').style.display = 'flex';
+    }
+
+    function closeModal(e) {
+        if (e.target.id === 'appModal') document.getElementById('appModal').style.display = 'none';
     }
 </script>
-
 
 </body>
 </html>
