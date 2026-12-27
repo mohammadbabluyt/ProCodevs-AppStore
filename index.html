@@ -82,7 +82,41 @@
             box-shadow: 0 0 0 3px rgba(38, 169, 224, 0.25);
         }
 
-        .container { max-width: 1100px; margin: 0 auto; padding: 22px 16px; }
+        /* Play Store Style Primary Tabs (Apps | Games) */
+        .main-tabs {
+            background: var(--card-bg);
+            display: flex;
+            justify-content: center;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 66px;
+            z-index: 90;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+        .tab-btn {
+            flex: 1;
+            max-width: 220px;
+            padding: 14px 20px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-sub);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+        .tab-btn:hover { color: var(--brand-blue); background: #f8fbfd; }
+        .tab-btn.active {
+            color: var(--brand-blue-dark);
+            border-bottom-color: var(--brand-blue);
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px 16px; }
 
         /* Featured Slider */
         .slider-container {
@@ -285,9 +319,15 @@
         <span class="brand-badge">AppStore</span>
     </a>
     <div class="search-wrapper">
-        <input type="text" id="searchInput" class="search-box" placeholder="Search ProCodevs apps..." onkeyup="handleSearch()">
+        <input type="text" id="searchInput" class="search-box" placeholder="Search apps & games..." onkeyup="handleSearch()">
     </div>
 </nav>
+
+<!-- Play Store Style Apps & Games Switcher -->
+<div class="main-tabs">
+    <button class="tab-btn active" onclick="switchMainTab('app', this)">📱 Apps</button>
+    <button class="tab-btn" onclick="switchMainTab('game', this)">🎮 Games</button>
+</div>
 
 <div class="container">
     <!-- Featured Slider -->
@@ -299,7 +339,7 @@
     <!-- Category Tabs -->
     <div class="category-bar" id="categoryBar"></div>
 
-    <!-- Apps Display Area -->
+    <!-- Apps / Games Display Area -->
     <div id="appsContainer">লোড হচ্ছে...</div>
 </div>
 
@@ -317,54 +357,83 @@
 </footer>
 
 <script>
-    let allApps = [];
+    let allItems = [];
+    let currentType = 'app'; // 'app' অথবা 'game'
     let currentCategory = 'All';
     let currentSlide = 0;
     let slideInterval;
 
-    // ডাইনামিক সাল সেট করা (২০২৬ থেকে বর্তমান বছর পর্যন্ত অটো আপডেট হবে)
     document.getElementById('currentYear').textContent = new Date().getFullYear();
 
     fetch('./apps.json')
         .then(res => res.json())
         .then(data => {
-            allApps = data;
-            initSlider();
-            initCategories();
-            renderApps();
+            allItems = data;
+            refreshStoreView();
         })
         .catch(() => {
-            document.getElementById('appsContainer').innerHTML = "<p style='color:red;'>অ্যাপ লোড করতে সমস্যা হয়েছে।</p>";
+            document.getElementById('appsContainer').innerHTML = "<p style='color:red;'>ডাটা লোড করতে সমস্যা হয়েছে।</p>";
         });
 
-    function initSlider() {
-        const featuredApps = allApps.filter(app => app.featured);
-        if (featuredApps.length === 0) return;
+    function switchMainTab(type, btn) {
+        currentType = type;
+        currentCategory = 'All';
+        document.getElementById('searchInput').value = '';
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        refreshStoreView();
+    }
 
-        document.getElementById('sliderContainer').style.display = 'block';
+    function refreshStoreView() {
+        initSlider();
+        initCategories();
+        renderItems();
+    }
+
+    function getCurrentTypeItems() {
+        return allItems.filter(item => (item.type || 'app') === currentType);
+    }
+
+    function initSlider() {
+        clearInterval(slideInterval);
+        currentSlide = 0;
+        const typeItems = getCurrentTypeItems();
+        const featuredItems = typeItems.filter(item => item.featured);
+        const sliderContainer = document.getElementById('sliderContainer');
+
+        if (featuredItems.length === 0) {
+            sliderContainer.style.display = 'none';
+            return;
+        }
+
+        sliderContainer.style.display = 'block';
         const slidesWrapper = document.getElementById('slidesWrapper');
         const dotsWrapper = document.getElementById('sliderDots');
+        const badgeText = currentType === 'game' ? '★ FEATURED GAME' : '★ FEATURED APP';
 
-        slidesWrapper.innerHTML = featuredApps.map(app => `
+        slidesWrapper.innerHTML = featuredItems.map(item => `
             <div class="slide" style="background: linear-gradient(135deg, #0d1e2b 0%, #163850 60%, #1b8ec0 100%);">
                 <div class="slide-info">
-                    <span class="slide-badge">★ FEATURED APP</span>
-                    <div class="slide-title">${app.name}</div>
-                    <div class="slide-desc">${app.description}</div>
-                    <a href="${app.github_link}" class="slide-btn">Download APK (${app.size})</a>
+                    <span class="slide-badge">${badgeText}</span>
+                    <div class="slide-title">${item.name}</div>
+                    <div class="slide-desc">${item.description}</div>
+                    <a href="${item.github_link}" class="slide-btn">Download APK (${item.size})</a>
                 </div>
-                <img src="${app.icon}" class="slide-icon" onerror="this.src='https://flaticon.com'">
+                <img src="${item.icon}" class="slide-icon" onerror="this.src='https://flaticon.com'">
             </div>
         `).join('');
 
-        dotsWrapper.innerHTML = featuredApps.map((_, i) => `
+        slidesWrapper.style.transform = 'translateX(0%)';
+        dotsWrapper.innerHTML = featuredItems.map((_, i) => `
             <div class="dot ${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})"></div>
         `).join('');
 
-        slideInterval = setInterval(() => {
-            currentSlide = (currentSlide + 1) % featuredApps.length;
-            updateSlider();
-        }, 4000);
+        if (featuredItems.length > 1) {
+            slideInterval = setInterval(() => {
+                currentSlide = (currentSlide + 1) % featuredItems.length;
+                updateSlider();
+            }, 4000);
+        }
     }
 
     function goToSlide(index) {
@@ -381,7 +450,8 @@
     }
 
     function initCategories() {
-        const categories = ['All', ...new Set(allApps.map(app => app.category))];
+        const typeItems = getCurrentTypeItems();
+        const categories = ['All', ...new Set(typeItems.map(item => item.category))];
         const bar = document.getElementById('categoryBar');
         bar.innerHTML = categories.map(cat => `
             <button class="cat-pill ${cat === 'All' ? 'active' : ''}" onclick="selectCategory('${cat}', this)">${cat}</button>
@@ -392,85 +462,91 @@
         currentCategory = cat;
         document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
-        renderApps();
+        renderItems();
     }
 
-    function renderApps() {
+    function renderItems() {
         const query = document.getElementById('searchInput').value.toLowerCase();
         const container = document.getElementById('appsContainer');
+        const label = currentType === 'game' ? 'Games' : 'Apps';
 
-        let filtered = allApps.filter(app => 
-            app.name.toLowerCase().includes(query) || 
-            app.category.toLowerCase().includes(query) ||
-            app.description.toLowerCase().includes(query)
+        let filtered = getCurrentTypeItems().filter(item => 
+            item.name.toLowerCase().includes(query) || 
+            item.category.toLowerCase().includes(query) ||
+            item.description.toLowerCase().includes(query)
         );
 
+        if (filtered.length === 0) {
+            container.innerHTML = `<p style="text-align:center; color:#546e7a; margin-top:30px;">কোনো ${label} পাওয়া যায়নি।</p>`;
+            return;
+        }
+
         if (currentCategory !== 'All') {
-            filtered = filtered.filter(app => app.category === currentCategory);
+            filtered = filtered.filter(item => item.category === currentCategory);
             container.innerHTML = `
-                <div class="section-title">${currentCategory} Apps (${filtered.length})</div>
-                <div class="app-grid">${filtered.map(app => createCard(app)).join('')}</div>
+                <div class="section-title">${currentCategory} ${label} (${filtered.length})</div>
+                <div class="app-grid">${filtered.map(item => createCard(item)).join('')}</div>
             `;
             return;
         }
 
         if (query === '') {
-            const categories = [...new Set(filtered.map(app => app.category))];
+            const categories = [...new Set(filtered.map(item => item.category))];
             container.innerHTML = categories.map(cat => {
-                const catApps = filtered.filter(a => a.category === cat);
+                const catItems = filtered.filter(a => a.category === cat);
                 return `
                     <div class="section-title">${cat}</div>
-                    <div class="app-grid">${catApps.map(app => createCard(app)).join('')}</div>
+                    <div class="app-grid">${catItems.map(item => createCard(item)).join('')}</div>
                 `;
             }).join('');
         } else {
             container.innerHTML = `
                 <div class="section-title">Search Results (${filtered.length})</div>
-                <div class="app-grid">${filtered.map(app => createCard(app)).join('')}</div>
+                <div class="app-grid">${filtered.map(item => createCard(item)).join('')}</div>
             `;
         }
     }
 
-    function createCard(app) {
-        const appIndex = allApps.indexOf(app);
+    function createCard(item) {
+        const itemIndex = allItems.indexOf(item);
         return `
-            <div class="app-card" onclick="openModal(${appIndex})">
+            <div class="app-card" onclick="openModal(${itemIndex})">
                 <div>
                     <div class="app-top">
-                        <img src="${app.icon}" class="app-icon" onerror="this.src='https://flaticon.com'">
+                        <img src="${item.icon}" class="app-icon" onerror="this.src='https://flaticon.com'">
                         <div class="app-info">
-                            <div class="app-name">${app.name}</div>
-                            <div class="app-cat">${app.category}</div>
-                            <div class="app-meta">${app.version} • ${app.size}</div>
+                            <div class="app-name">${item.name}</div>
+                            <div class="app-cat">${item.category}</div>
+                            <div class="app-meta">${item.version} • ${item.size}</div>
                         </div>
                     </div>
-                    <p class="app-desc">${app.description}</p>
+                    <p class="app-desc">${item.description}</p>
                 </div>
                 <div class="card-actions" onclick="event.stopPropagation()">
-                    <a href="${app.github_link}" class="btn btn-install">Download APK</a>
-                    ${app.apkpure_link ? `<a href="${app.apkpure_link}" target="_blank" class="btn btn-store">APKPure</a>` : ''}
+                    <a href="${item.github_link}" class="btn btn-install">Download APK</a>
+                    ${item.apkpure_link ? `<a href="${item.apkpure_link}" target="_blank" class="btn btn-store">APKPure</a>` : ''}
                 </div>
             </div>
         `;
     }
 
-    function handleSearch() { renderApps(); }
+    function handleSearch() { renderItems(); }
 
     function openModal(index) {
-        const app = allApps[index];
+        const item = allItems[index];
         document.getElementById('modalBody').innerHTML = `
             <div style="display:flex; align-items:center; gap:16px; margin-bottom:16px;">
-                <img src="${app.icon}" style="width:76px; height:76px; border-radius:18px; object-fit:cover; border:1px solid #e1e8ed;" onerror="this.src='https://flaticon.com'">
+                <img src="${item.icon}" style="width:76px; height:76px; border-radius:18px; object-fit:cover; border:1px solid #e1e8ed;" onerror="this.src='https://flaticon.com'">
                 <div>
-                    <h2 style="font-size:20px; color:#0d1e2b; margin-bottom:4px;">${app.name}</h2>
-                    <div style="color:#1b8ec0; font-weight:700; font-size:13px;">ProCodevs • ${app.category}</div>
-                    <div style="color:#546e7a; font-size:13px; margin-top:4px;">Version: ${app.version} | Size: ${app.size}</div>
+                    <h2 style="font-size:20px; color:#0d1e2b; margin-bottom:4px;">${item.name}</h2>
+                    <div style="color:#1b8ec0; font-weight:700; font-size:13px;">ProCodevs • ${item.category}</div>
+                    <div style="color:#546e7a; font-size:13px; margin-top:4px;">Version: ${item.version} | Size: ${item.size}</div>
                 </div>
             </div>
-            <p style="font-size:14px; line-height:1.6; color:#37474f; margin-bottom:20px;">${app.description}</p>
+            <p style="font-size:14px; line-height:1.6; color:#37474f; margin-bottom:20px;">${item.description}</p>
             <div style="display:flex; gap:10px;">
-                <a href="${app.github_link}" class="btn btn-install" style="padding:12px;">Direct Download APK</a>
-                ${app.apkpure_link ? `<a href="${app.apkpure_link}" target="_blank" class="btn btn-store" style="padding:12px;">Get on APKPure</a>` : ''}
+                <a href="${item.github_link}" class="btn btn-install" style="padding:12px;">Direct Download APK</a>
+                ${item.apkpure_link ? `<a href="${item.apkpure_link}" target="_blank" class="btn btn-store" style="padding:12px;">Get on APKPure</a>` : ''}
             </div>
         `;
         document.getElementById('appModal').style.display = 'flex';
