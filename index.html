@@ -29,7 +29,7 @@
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 14px;
+            gap: 12px;
             position: sticky;
             top: 0;
             z-index: 100;
@@ -38,15 +38,15 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             font-size: 20px;
             font-weight: 700;
             color: #ffffff;
             text-decoration: none;
         }
         .brand-logo {
-            width: 42px;
-            height: 42px;
+            width: 40px;
+            height: 40px;
             border-radius: 10px;
             object-fit: cover;
             border: 1.5px solid var(--brand-blue);
@@ -62,10 +62,18 @@
             font-weight: 700;
         }
 
-        .search-wrapper { flex: 1; max-width: 440px; min-width: 240px; }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            justify-content: flex-end;
+            min-width: 240px;
+        }
+        .search-wrapper { flex: 1; max-width: 380px; }
         .search-box {
             width: 100%;
-            padding: 10px 18px;
+            padding: 9px 16px;
             border: 1px solid rgba(255,255,255,0.15);
             border-radius: 24px;
             background: rgba(255,255,255,0.1);
@@ -79,8 +87,58 @@
             background: #ffffff;
             color: var(--brand-dark);
             border-color: var(--brand-blue);
-            box-shadow: 0 0 0 3px rgba(38, 169, 224, 0.25);
         }
+
+        /* 3-Dot Menu Styles */
+        .menu-container { position: relative; }
+        .three-dot-btn {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #ffffff;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+        .three-dot-btn:hover { background: var(--brand-blue); border-color: var(--brand-blue); }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 46px;
+            background: #ffffff;
+            min-width: 230px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(13, 30, 43, 0.2);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            z-index: 150;
+            animation: fadeIn 0.15s ease-out;
+        }
+        .dropdown-menu.show { display: block; }
+        .dropdown-item {
+            width: 100%;
+            padding: 13px 16px;
+            background: none;
+            border: none;
+            border-bottom: 1px solid #f1f5f9;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--brand-dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.15s;
+        }
+        .dropdown-item:last-child { border-bottom: none; }
+        .dropdown-item:hover { background: #f0f8ff; color: var(--brand-blue-dark); }
 
         /* Play Store Style Primary Tabs (Apps | Games) */
         .main-tabs {
@@ -89,14 +147,14 @@
             justify-content: center;
             border-bottom: 1px solid var(--border);
             position: sticky;
-            top: 66px;
+            top: 64px;
             z-index: 90;
             box-shadow: 0 2px 5px rgba(0,0,0,0.03);
         }
         .tab-btn {
             flex: 1;
             max-width: 220px;
-            padding: 14px 20px;
+            padding: 13px 20px;
             background: none;
             border: none;
             border-bottom: 3px solid transparent;
@@ -111,10 +169,7 @@
             transition: 0.2s;
         }
         .tab-btn:hover { color: var(--brand-blue); background: #f8fbfd; }
-        .tab-btn.active {
-            color: var(--brand-blue-dark);
-            border-bottom-color: var(--brand-blue);
-        }
+        .tab-btn.active { color: var(--brand-blue-dark); border-bottom-color: var(--brand-blue); }
 
         .container { max-width: 1100px; margin: 0 auto; padding: 20px 16px; }
 
@@ -149,7 +204,6 @@
             font-weight: 700;
             display: inline-block;
             margin-bottom: 8px;
-            letter-spacing: 0.5px;
         }
         .slide-title { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
         .slide-desc { font-size: 14px; opacity: 0.92; margin-bottom: 16px; line-height: 1.45; max-width: 550px; }
@@ -279,6 +333,9 @@
             font-size: 13px;
             font-weight: 700;
             transition: 0.2s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
         }
         .btn-install { background: var(--brand-blue); color: white; }
         .btn-install:hover { background: var(--brand-blue-dark); }
@@ -289,11 +346,56 @@
         }
         .btn-store:hover { background: var(--brand-orange); color: white; }
 
-        /* Modal for App Details */
+        /* Modals */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(13, 30, 43, 0.65); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
-        .modal-content { background: white; border-radius: 16px; max-width: 480px; width: 100%; padding: 24px; position: relative; animation: fadeIn 0.2s; border-top: 4px solid var(--brand-blue); }
+        .modal-content { background: white; border-radius: 18px; max-width: 460px; width: 100%; padding: 24px; position: relative; animation: fadeIn 0.2s; border-top: 4px solid var(--brand-blue); max-height: 90vh; overflow-y: auto; }
         @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
-        .close-btn { position: absolute; top: 16px; right: 18px; font-size: 22px; cursor: pointer; color: var(--text-sub); }
+        .close-btn { position: absolute; top: 14px; right: 18px; font-size: 24px; cursor: pointer; color: var(--text-sub); }
+
+        /* Developer & Company Avatars */
+        .dev-avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--brand-orange);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            margin-bottom: 12px;
+        }
+        .company-avatar {
+            width: 84px;
+            height: 84px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 2px solid var(--brand-blue);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            margin-bottom: 12px;
+        }
+        .social-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            visibility: hidden;
+            min-width: 240px;
+            background-color: var(--brand-dark);
+            color: #fff;
+            text-align: center;
+            border-radius: 25px;
+            padding: 12px 20px;
+            position: fixed;
+            z-index: 300;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        }
+        .toast.show { visibility: visible; animation: fadeIn 0.3s; }
 
         footer {
             text-align: center;
@@ -318,8 +420,23 @@
         <div class="brand-text">Pro<span>Codevs</span></div>
         <span class="brand-badge">AppStore</span>
     </a>
-    <div class="search-wrapper">
-        <input type="text" id="searchInput" class="search-box" placeholder="Search apps & games..." onkeyup="handleSearch()">
+
+    <div class="nav-right">
+        <div class="search-wrapper">
+            <input type="text" id="searchInput" class="search-box" placeholder="Search apps & games..." onkeyup="handleSearch()">
+        </div>
+
+        <!-- 3-Dot Menu Button & Dropdown -->
+        <div class="menu-container">
+            <button class="three-dot-btn" onclick="toggleMenu(event)" title="More Options">&#8942;</button>
+            <div class="dropdown-menu" id="dropdownMenu">
+                <button class="dropdown-item" onclick="openMenuModal('profile')">👨‍💻 Developer Profile</button>
+                <button class="dropdown-item" onclick="openMenuModal('order')">📲 Order Custom App</button>
+                <button class="dropdown-item" onclick="shareStore()">🔗 Share Store</button>
+                <button class="dropdown-item" onclick="openMenuModal('privacy')">🛡️ Safety & Privacy Policy</button>
+                <button class="dropdown-item" onclick="openMenuModal('about')">🏢 About ProCodevs</button>
+            </div>
+        </div>
     </div>
 </nav>
 
@@ -343,13 +460,16 @@
     <div id="appsContainer">লোড হচ্ছে...</div>
 </div>
 
-<!-- App Details Modal -->
-<div class="modal" id="appModal" onclick="closeModal(event)">
+<!-- Universal Modal (For App Details & 3-Dot Menu Items) -->
+<div class="modal" id="universalModal" onclick="closeModal(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
-        <span class="close-btn" onclick="document.getElementById('appModal').style.display='none'">&times;</span>
+        <span class="close-btn" onclick="document.getElementById('universalModal').style.display='none'">&times;</span>
         <div id="modalBody"></div>
     </div>
 </div>
+
+<!-- Toast Message -->
+<div id="toast" class="toast">Link copied to clipboard!</div>
 
 <footer>
     <img src="icons/procodevs_logo.png" alt="ProCodevs" onerror="this.style.display='none'">
@@ -358,13 +478,131 @@
 
 <script>
     let allItems = [];
-    let currentType = 'app'; // 'app' অথবা 'game'
+    let currentType = 'app';
     let currentCategory = 'All';
     let currentSlide = 0;
     let slideInterval;
 
     document.getElementById('currentYear').textContent = new Date().getFullYear();
 
+    // 3-Dot Menu Toggle & Outside Click Close
+    function toggleMenu(event) {
+        event.stopPropagation();
+        document.getElementById('dropdownMenu').classList.toggle('show');
+    }
+
+    window.onclick = function() {
+        const menu = document.getElementById('dropdownMenu');
+        if (menu.classList.contains('show')) {
+            menu.classList.remove('show');
+        }
+    };
+
+    // Share Store Function
+    function shareStore() {
+        const storeUrl = window.location.href;
+        if (navigator.share) {
+            navigator.share({
+                title: 'ProCodevs AppStore',
+                text: 'Download official & safe Android apps and games developed by ProCodevs!',
+                url: storeUrl
+            });
+        } else {
+            navigator.clipboard.writeText(storeUrl);
+            showToast('স্টোরের লিংক কপি হয়েছে! এখন যেকোনো জায়গায় শেয়ার করুন।');
+        }
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.className = 'toast show';
+        setTimeout(() => { toast.className = toast.className.replace('show', ''); }, 3000);
+    }
+
+    // Open Modals for 3-Dot Menu Items
+    function openMenuModal(section) {
+        const body = document.getElementById('modalBody');
+
+        if (section === 'profile') {
+            body.innerHTML = `
+                <div style="text-align:center;">
+                    <img src="icons/developer_pic.png" class="dev-avatar" onerror="this.src='icons/procodevs_logo.png'">
+                    <h2 style="font-size:22px; color:#0d1e2b;">Mohammad Bablu YT</h2>
+                    <div style="color:#f7941d; font-weight:700; font-size:13px; margin-bottom:10px;">Founder & Lead Android Developer</div>
+                    <p style="font-size:14px; color:#546e7a; line-height:1.55; margin-bottom:14px;">
+                        Hi, I'm <strong>Mohammad Bablu</strong> — an independent Android App & Game Developer and Tech Content Creator. I specialize in building lightweight, secure, and practical mobile apps using Java, XML, and Firebase.
+                    </p>
+                    <div style="background:#f4f7fa; padding:10px; border-radius:10px; font-size:13px; color:#37474f; text-align:left; margin-bottom:12px;">
+                        <div>📧 <strong>Email:</strong> procodevs@gmail.com</div>
+                        <div style="margin-top:4px;">📱 <strong>Phone / WhatsApp:</strong> +880 1758-835195</div>
+                    </div>
+                    <div class="social-grid">
+                        <a href="https://youtube.com" target="_blank" class="btn" style="background:#ff0000; color:white;">YouTube</a>
+                        <a href="https://github.com" target="_blank" class="btn" style="background:#24292e; color:white;">GitHub</a>
+                        <a href="https://apkpure.net" target="_blank" class="btn btn-store">APKPure</a>
+                        <a href="https://wa.me" target="_blank" class="btn" style="background:#25D366; color:white;">WhatsApp</a>
+                    </div>
+                </div>
+            `;
+        } else if (section === 'order') {
+            body.innerHTML = `
+                <h2 style="font-size:20px; color:#0d1e2b; margin-bottom:8px;">📲 Order a Custom Android App</h2>
+                <p style="font-size:14px; color:#546e7a; line-height:1.5; margin-bottom:14px;">
+                    আপনি কি আপনার ব্যবসা, প্রতিষ্ঠান, ই-কমার্স বা ব্যক্তিগত প্রজেক্টের জন্য প্রফেশনাল অ্যান্ড্রয়েড অ্যাপ বানাতে চান? সরাসরি আমাদের সাথে যোগাযোগ করুন:
+                </p>
+                <ul style="font-size:13px; color:#37474f; margin-left:18px; margin-bottom:16px; line-height:1.7;">
+                    <li>Native Android App Development (Java & XML)</li>
+                    <li>Firebase Backend, Auth & Admin Panel Integration</li>
+                    <li>Clean UI/UX Design & Fast Performance</li>
+                    <li>Play Store & APKPure Publishing Support</li>
+                </ul>
+                <div style="background:#f4f7fa; padding:10px 12px; border-radius:10px; font-size:13px; color:#0d1e2b; margin-bottom:16px;">
+                    <div>📞 <strong>Call / WhatsApp:</strong> 01758835195</div>
+                    <div style="margin-top:4px;">✉️ <strong>Email:</strong> procodevs@gmail.com</div>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <a href="https://wa.me." target="_blank" class="btn" style="padding:11px; background:#25D366; color:white;">WhatsApp Now</a>
+                    <a href="mailto:procodevs@gmail.com" class="btn btn-install" style="padding:11px;">Send Email</a>
+                </div>
+            `;
+        } else if (section === 'privacy') {
+            body.innerHTML = `
+                <h2 style="font-size:20px; color:#0d1e2b; margin-bottom:10px;">🛡️ Safety & Privacy Policy</h2>
+                <p style="font-size:13px; color:#37474f; line-height:1.6; margin-bottom:10px;">
+                    <strong>1. 100% Official & Verified APKs:</strong> All applications hosted on ProCodevs AppStore are directly compiled, SHA-256 verified, and digitally signed by ProCodevs.
+                </p>
+                <p style="font-size:13px; color:#37474f; line-height:1.6; margin-bottom:10px;">
+                    <strong>2. No Malware or Tampering:</strong> We never host modified or third-party repackaged files. Downloads are served securely via GitHub Releases and APKPure.
+                </p>
+                <p style="font-size:13px; color:#37474f; line-height:1.6;">
+                    <strong>3. User Data Privacy:</strong> Our offline utility apps do not collect personal data. Apps using Firebase follow strict authentication and data security rules.
+                </p>
+            `;
+        } else if (section === 'about') {
+            body.innerHTML = `
+                <div style="text-align:center;">
+                    <img src="icons/procodevs_logo.png" class="company-avatar" onerror="this.style.display='none'">
+                    <h2 style="font-size:21px; color:#0d1e2b; margin-bottom:4px;">About ProCodevs</h2>
+                    <div style="color:#1b8ec0; font-weight:700; font-size:13px; margin-bottom:12px;">Software & Mobile App Development Studio</div>
+                </div>
+                <p style="font-size:14px; color:#37474f; line-height:1.6; margin-bottom:14px;">
+                    <strong>ProCodevs</strong> is a dedicated software and Android application development brand founded by <strong>Mohammad Bablu</strong>. Our mission is to build reliable, lightweight, and accessible digital solutions—from financial ledger tools and educational platforms to daily utilities and casual mobile games.
+                </p>
+                <div style="background:#f4f7fa; padding:12px; border-radius:10px; font-size:13px; color:#546e7a; line-height:1.7;">
+                    <div>🏢 <strong>Company:</strong> ProCodevs</div>
+                    <div>👤 <strong>Founder:</strong> Mohammad Bablu YT</div>
+                    <div>📧 <strong>Official Email:</strong> procodevs@gmail.com</div>
+                    <div>📞 <strong>Contact:</strong> +880 1758-835195</div>
+                    <div>🌐 <strong>Platform:</strong> ProCodevs AppStore (v2.0)</div>
+                </div>
+            `;
+        }
+
+        document.getElementById('universalModal').style.display = 'flex';
+    }
+
+    // Fetch Apps & Games Data
     fetch('./apps.json')
         .then(res => res.json())
         .then(data => {
@@ -510,7 +748,7 @@
     function createCard(item) {
         const itemIndex = allItems.indexOf(item);
         return `
-            <div class="app-card" onclick="openModal(${itemIndex})">
+            <div class="app-card" onclick="openAppModal(${itemIndex})">
                 <div>
                     <div class="app-top">
                         <img src="${item.icon}" class="app-icon" onerror="this.src='https://flaticon.com'">
@@ -532,7 +770,7 @@
 
     function handleSearch() { renderItems(); }
 
-    function openModal(index) {
+    function openAppModal(index) {
         const item = allItems[index];
         document.getElementById('modalBody').innerHTML = `
             <div style="display:flex; align-items:center; gap:16px; margin-bottom:16px;">
@@ -549,11 +787,11 @@
                 ${item.apkpure_link ? `<a href="${item.apkpure_link}" target="_blank" class="btn btn-store" style="padding:12px;">Get on APKPure</a>` : ''}
             </div>
         `;
-        document.getElementById('appModal').style.display = 'flex';
+        document.getElementById('universalModal').style.display = 'flex';
     }
 
     function closeModal(e) {
-        if (e.target.id === 'appModal') document.getElementById('appModal').style.display = 'none';
+        if (e.target.id === 'universalModal') document.getElementById('universalModal').style.display = 'none';
     }
 </script>
 
